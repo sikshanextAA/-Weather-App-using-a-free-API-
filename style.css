@@ -1,0 +1,122 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #71b7e6, #9b59b6);
+    --card-bg: rgba(255, 255, 255, 0.15);
+    --text-color: #fff;
+    --border-color: rgba(255, 255, 255, 0.5);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.weather-app {
+    width: 100%;
+    max-width: 450px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px 0 var(--shadow-color);
+    padding: 30px;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#city-input {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    border-radius: 50px;
+    padding: 12px 20px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+#city-input::placeholder { color: rgba(255, 255, 255, 0.7); }
+#city-input:focus { outline: none; border-color: #fff; }
+
+#search-btn {
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #71b7e6;
+    transition: background-color 0.3s;
+}
+#search-btn:hover { background-color: #f0f0f0; }
+
+#initial-state, #error-message, #loading-state {
+    padding: 20px 0;
+}
+#error-message p {
+    color: #ffcccc;
+    font-weight: 500;
+}
+
+#weather-display {
+    animation: fadeIn 0.5s ease-out;
+}
+
+#city-name, #temperature, #description, .details {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+#city-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+#weather-icon {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+#temperature {
+    font-size: 3.5rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+#description {
+    font-size: 1.2rem;
+    text-transform: capitalize;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+.details {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
